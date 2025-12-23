@@ -1,0 +1,127 @@
+{
+  "scan_id": "scan_001",
+  "customer": "initech",
+  "timestamp": "2025-12-22T08:30:00Z",
+  "region": "us-east-2",
+  "resources": {
+    "ec2_instances": [
+      {
+        "instance_id": "i-initech-app-001",
+        "instance_type": "m5.large",
+        "state": "running",
+        "launch_time": "2025-07-15T11:00:00Z",
+        "security_groups": ["sg-initech-app"],
+        "subnet_id": "subnet-private-2a",
+        "private_ip": "10.2.1.100",
+        "tags": {
+          "Name": "initech-crm-server",
+          "Environment": "production",
+          "Department": "sales"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": false,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true
+        }
+      },
+      {
+        "instance_id": "i-initech-db-001",
+        "instance_type": "r5.xlarge",
+        "state": "running",
+        "launch_time": "2025-06-20T09:30:00Z",
+        "security_groups": ["sg-database"],
+        "subnet_id": "subnet-private-2b",
+        "private_ip": "10.2.2.50",
+        "tags": {
+          "Name": "initech-primary-db",
+          "Environment": "production",
+          "Critical": "true"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": false,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "bucket_name": "initech-document-storage",
+        "region": "us-east-2",
+        "creation_date": "2024-11-01T00:00:00Z",
+        "versioning_enabled": true,
+        "encryption": {
+          "enabled": true,
+          "type": "aws:kms",
+          "kms_key_id": "arn:aws:kms:us-east-2:987654321098:key/initech-key"
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "object_lock_enabled": true,
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_enabled": true,
+          "versioning_enabled": true,
+          "logging_enabled": true,
+          "object_lock_enabled": true
+        }
+      },
+      {
+        "bucket_name": "initech-temp-files",
+        "region": "us-east-2",
+        "creation_date": "2025-01-10T00:00:00Z",
+        "versioning_enabled": false,
+        "encryption": {
+          "enabled": false
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "lifecycle_policies": true,
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_enabled": false,
+          "versioning_enabled": false,
+          "logging_enabled": false,
+          "temp_bucket_no_lifecycle": false
+        }
+      }
+    ],
+    "rds_instances": [
+      {
+        "db_instance_identifier": "initech-main-db",
+        "engine": "postgres",
+        "engine_version": "15.5",
+        "db_instance_class": "db.r5.2xlarge",
+        "allocated_storage": 500,
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "multi_az": true,
+        "backup_retention_period": 30,
+        "performance_insights_enabled": true,
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_at_rest": true,
+          "automated_backups": true,
+          "multi_az_enabled": true,
+          "latest_engine_version": true,
+          "performance_insights": true
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_resources": 5,
+    "high_severity_findings": 0,
+    "medium_severity_findings": 1,
+    "low_severity_findings": 2,
+    "compliance_score": 88
+  }
+}

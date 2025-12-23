@@ -1,0 +1,97 @@
+{
+  "scan_id": "scan_001",
+  "customer": "globex_inc",
+  "timestamp": "2025-12-22T08:15:00Z",
+  "region": "us-east-1",
+  "resources": {
+    "ec2_instances": [
+      {
+        "instance_id": "i-globex-prod-001",
+        "instance_type": "c5.2xlarge",
+        "state": "running",
+        "launch_time": "2025-09-10T14:00:00Z",
+        "security_groups": ["sg-globex-compute"],
+        "subnet_id": "subnet-private-1b",
+        "private_ip": "10.1.2.45",
+        "tags": {
+          "Name": "globex-analytics-engine",
+          "Environment": "production",
+          "Application": "analytics"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": false,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true
+        }
+      },
+      {
+        "instance_id": "i-globex-bastion-001",
+        "instance_type": "t3.micro",
+        "state": "running",
+        "launch_time": "2025-08-01T09:00:00Z",
+        "security_groups": ["sg-bastion"],
+        "subnet_id": "subnet-public-1a",
+        "public_ip": "52.90.15.30",
+        "tags": {
+          "Name": "globex-bastion-host",
+          "Environment": "production",
+          "Purpose": "ssh-gateway"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": true,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true,
+          "mfa_required": false
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "bucket_name": "globex-analytics-results",
+        "region": "us-east-1",
+        "creation_date": "2025-01-05T00:00:00Z",
+        "versioning_enabled": false,
+        "encryption": {
+          "enabled": false
+        },
+        "public_access_block": {
+          "block_public_acls": false,
+          "ignore_public_acls": false,
+          "block_public_policy": false,
+          "restrict_public_buckets": false
+        },
+        "security_findings": {
+          "publicly_accessible": true,
+          "encryption_enabled": false,
+          "versioning_enabled": false,
+          "logging_enabled": false
+        }
+      }
+    ],
+    "lambda_functions": [
+      {
+        "function_name": "globex-etl-processor",
+        "runtime": "python3.10",
+        "memory_size": 1024,
+        "timeout": 600,
+        "environment_variables": {
+          "DB_PASSWORD": "hardcoded_password_123",
+          "API_KEY": "sk-prod-abc123xyz"
+        },
+        "security_findings": {
+          "secrets_in_env_vars": true,
+          "iam_role_least_privilege": false,
+          "vpc_configured": true,
+          "tracing_enabled": false
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_resources": 4,
+    "high_severity_findings": 3,
+    "medium_severity_findings": 2,
+    "low_severity_findings": 2,
+    "compliance_score": 42
+  }
+}

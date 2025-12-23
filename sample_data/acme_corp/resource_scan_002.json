@@ -1,0 +1,79 @@
+{
+  "scan_id": "scan_002",
+  "customer": "acme_corp",
+  "timestamp": "2025-12-22T09:00:00Z",
+  "region": "us-west-2",
+  "resources": {
+    "ec2_instances": [
+      {
+        "instance_id": "i-acme-west-001",
+        "instance_type": "t3.small",
+        "state": "running",
+        "launch_time": "2025-11-15T12:00:00Z",
+        "security_groups": ["sg-west-001"],
+        "subnet_id": "subnet-public-2a",
+        "public_ip": "52.200.100.50",
+        "tags": {
+          "Name": "acme-backup-server",
+          "Environment": "production",
+          "Team": "ops"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": true,
+          "unencrypted_volumes": true,
+          "iam_role_attached": false
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "bucket_name": "acme-west-backups",
+        "region": "us-west-2",
+        "creation_date": "2025-02-01T00:00:00Z",
+        "versioning_enabled": true,
+        "encryption": {
+          "enabled": true,
+          "type": "aws:kms",
+          "kms_key_id": "arn:aws:kms:us-west-2:123456789012:key/abcd-1234"
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_enabled": true,
+          "versioning_enabled": true,
+          "logging_enabled": true
+        }
+      }
+    ],
+    "lambda_functions": [
+      {
+        "function_name": "acme-data-processor",
+        "runtime": "python3.11",
+        "memory_size": 512,
+        "timeout": 300,
+        "environment_variables": {
+          "LOG_LEVEL": "INFO",
+          "STAGE": "production"
+        },
+        "security_findings": {
+          "secrets_in_env_vars": false,
+          "iam_role_least_privilege": true,
+          "vpc_configured": false,
+          "tracing_enabled": true
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_resources": 3,
+    "high_severity_findings": 2,
+    "medium_severity_findings": 1,
+    "low_severity_findings": 1,
+    "compliance_score": 65
+  }
+}

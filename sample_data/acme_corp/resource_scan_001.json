@@ -1,0 +1,120 @@
+{
+  "scan_id": "scan_001",
+  "customer": "acme_corp",
+  "timestamp": "2025-12-22T08:00:00Z",
+  "region": "us-east-1",
+  "resources": {
+    "ec2_instances": [
+      {
+        "instance_id": "i-acme-web-001",
+        "instance_type": "t3.medium",
+        "state": "running",
+        "launch_time": "2025-12-01T10:00:00Z",
+        "security_groups": ["sg-web-001", "sg-common-001"],
+        "subnet_id": "subnet-public-1a",
+        "public_ip": "54.123.45.67",
+        "tags": {
+          "Name": "acme-web-server-1",
+          "Environment": "production",
+          "Team": "platform"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": true,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true
+        }
+      },
+      {
+        "instance_id": "i-acme-app-001",
+        "instance_type": "t3.large",
+        "state": "running",
+        "launch_time": "2025-12-05T14:30:00Z",
+        "security_groups": ["sg-app-001", "sg-common-001"],
+        "subnet_id": "subnet-private-1a",
+        "private_ip": "10.0.1.15",
+        "tags": {
+          "Name": "acme-app-server-1",
+          "Environment": "production",
+          "Team": "engineering"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": false,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "bucket_name": "acme-production-data",
+        "region": "us-east-1",
+        "creation_date": "2025-01-15T00:00:00Z",
+        "versioning_enabled": true,
+        "encryption": {
+          "enabled": true,
+          "type": "AES256"
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_enabled": true,
+          "versioning_enabled": true,
+          "logging_enabled": false
+        }
+      },
+      {
+        "bucket_name": "acme-logs-archive",
+        "region": "us-east-1",
+        "creation_date": "2025-01-20T00:00:00Z",
+        "versioning_enabled": false,
+        "encryption": {
+          "enabled": false
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_enabled": false,
+          "versioning_enabled": false,
+          "logging_enabled": true
+        }
+      }
+    ],
+    "rds_instances": [
+      {
+        "db_instance_identifier": "acme-postgres-prod",
+        "engine": "postgres",
+        "engine_version": "15.4",
+        "db_instance_class": "db.t3.medium",
+        "allocated_storage": 100,
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "multi_az": true,
+        "backup_retention_period": 7,
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_at_rest": true,
+          "automated_backups": true,
+          "multi_az_enabled": true,
+          "latest_engine_version": false
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_resources": 5,
+    "high_severity_findings": 1,
+    "medium_severity_findings": 2,
+    "low_severity_findings": 3,
+    "compliance_score": 78
+  }
+}

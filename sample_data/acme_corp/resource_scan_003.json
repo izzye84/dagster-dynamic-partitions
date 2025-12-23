@@ -1,0 +1,84 @@
+{
+  "scan_id": "scan_003",
+  "customer": "acme_corp",
+  "timestamp": "2025-12-22T10:00:00Z",
+  "region": "eu-west-1",
+  "resources": {
+    "ec2_instances": [
+      {
+        "instance_id": "i-acme-eu-001",
+        "instance_type": "t3.xlarge",
+        "state": "running",
+        "launch_time": "2025-10-20T08:00:00Z",
+        "security_groups": ["sg-eu-web-001", "sg-eu-common"],
+        "subnet_id": "subnet-eu-public-1a",
+        "public_ip": "34.250.10.20",
+        "tags": {
+          "Name": "acme-eu-api-server",
+          "Environment": "production",
+          "Team": "api",
+          "Region": "europe"
+        },
+        "security_findings": {
+          "ssh_open_to_internet": false,
+          "unencrypted_volumes": false,
+          "iam_role_attached": true
+        }
+      }
+    ],
+    "s3_buckets": [
+      {
+        "bucket_name": "acme-eu-customer-data",
+        "region": "eu-west-1",
+        "creation_date": "2025-03-10T00:00:00Z",
+        "versioning_enabled": true,
+        "encryption": {
+          "enabled": true,
+          "type": "aws:kms",
+          "kms_key_id": "arn:aws:kms:eu-west-1:123456789012:key/eu-key-1234"
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "lifecycle_policies": true,
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_enabled": true,
+          "versioning_enabled": true,
+          "logging_enabled": true,
+          "gdpr_compliant_region": true
+        }
+      }
+    ],
+    "rds_instances": [
+      {
+        "db_instance_identifier": "acme-mysql-eu-prod",
+        "engine": "mysql",
+        "engine_version": "8.0.35",
+        "db_instance_class": "db.r5.large",
+        "allocated_storage": 200,
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "multi_az": true,
+        "backup_retention_period": 14,
+        "security_findings": {
+          "publicly_accessible": false,
+          "encryption_at_rest": true,
+          "automated_backups": true,
+          "multi_az_enabled": true,
+          "latest_engine_version": true
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total_resources": 3,
+    "high_severity_findings": 0,
+    "medium_severity_findings": 0,
+    "low_severity_findings": 1,
+    "compliance_score": 95
+  }
+}
